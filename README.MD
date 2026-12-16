@@ -62,6 +62,8 @@ Funciones:
 
 - **Foto del documento:** el usuario toma una foto con la cámara o elige una foto guardada. Gemini identifica qué documento es y si sirve (vigente, legible y, en el comprobante de domicilio, de máximo 6 meses).
 - **Lista que se va marcando y se comparte entre trámites:** cada foto válida marca un requisito como "Ya lo tiene". Si la persona ya fotografió su INE para la pensión, también aparece marcada en INAPAM. Cada trámite muestra además un recordatorio (teléfonos de contacto, originales y copias, fechas de registro).
+- **¿Dónde lo hago?:** mapa (OpenStreetMap) con los módulos de Mérida según el trámite, y botón "Cómo llegar" que abre Google Maps. Las sedes pueden cambiar; los marcadores son aproximados.
+- **Preguntas frecuentes:** preguntas de cada trámite a la vista en su pantalla; al tocar una, el asistente responde.
 - **Explicación en lenguaje sencillo:** muestra el siguiente paso con frases cortas y letra grande, y lo lee en voz alta automáticamente.
 - **Asistente de voz:** el usuario toca el micrófono, hace su pregunta y escucha la respuesta. Gemini conoce qué documentos ya tiene y cuáles le faltan. También hay preguntas sugeridas y la opción "Prefiero escribir".
 
@@ -85,6 +87,7 @@ Fuentes de los requisitos: convocatorias de Programas para el Bienestar (gob.mx/
 - **Voz:** paquetes `speech_to_text` (escuchar) y `flutter_tts` (leer en voz alta).
 - **Datos:** lista de requisitos incluida en la app, sin base de datos propia.
 - **Conexión:** paquete `http`.
+- **Mapa:** paquetes `flutter_map`, `latlong2` y `url_launcher`.
 - **Inteligencia Artificial:** Google Gemini API (REST `generateContent`). Modelo: `gemini-3.5-flash-lite` (si está saturado, la app reintenta con `gemini-3.8-flash`).
 
 ### Integración de Gemini

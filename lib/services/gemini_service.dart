@@ -35,6 +35,8 @@ No uses tecnicismos, listas, asteriscos, emojis ni formato Markdown, porque tu r
 Usa solo esta lista de requisitos y no inventes otros:
 $lista
 - Nota: ${actual.notaExtra}
+Lugares donde puede hacerlo en Mérida: ${actual.modulos.map((m) => '${m.nombre}, ${m.direccion}. ${m.aviso}').join(' ')}
+En la app puede verlos en el mapa con el botón "¿Dónde lo hago?".
 Si no sabes algo con seguridad, dilo y recomienda confirmar en el módulo oficial o en gob.mx.
 Nunca pidas ni repitas datos personales completos como números de CURP, INE o direcciones.
 ''';

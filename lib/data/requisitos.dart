@@ -8,6 +8,46 @@ class Requisito {
   const Requisito(this.id, this.nombre, this.detalle);
 }
 
+class Modulo {
+  final String nombre;
+  final String direccion;
+  final String aviso;
+  final double latitud;
+  final double longitud;
+
+  const Modulo({
+    required this.nombre,
+    required this.direccion,
+    required this.aviso,
+    required this.latitud,
+    required this.longitud,
+  });
+}
+
+const Modulo moduloIdey = Modulo(
+  nombre: 'Módulo de registro (IDEY)',
+  direccion: 'Calle 60 número 312, colonia Alcalá Martín, Mérida, Yucatán',
+  aviso: 'Se usó para registro en octubre de 2026. La sede puede cambiar.',
+  latitud: 20.9855,
+  longitud: -89.6240,
+);
+
+const Modulo delegacionBienestar = Modulo(
+  nombre: 'Delegación del Bienestar',
+  direccion: 'Calle 58 número 499, entre 19 y 21, colonia Alcalá Martín, Mérida, Yucatán',
+  aviso: 'Teléfono: 999 926 6004. Llame antes de ir.',
+  latitud: 20.9885,
+  longitud: -89.6185,
+);
+
+const Modulo moduloInapam = Modulo(
+  nombre: 'Módulo INAPAM La Mejorada',
+  direccion: 'Calle 61 número 444, entre 50 y 52, colonia Centro, Mérida, Yucatán',
+  aviso: 'Teléfono: 999 923 9600. Llame antes de ir.',
+  latitud: 20.9683,
+  longitud: -89.6164,
+);
+
 class TipoTramite {
   final String id;
   final String titulo;
@@ -16,6 +56,8 @@ class TipoTramite {
   final IconData icono;
   final List<String> documentos;
   final String notaExtra;
+  final List<String> preguntas;
+  final List<Modulo> modulos;
 
   const TipoTramite({
     required this.id,
@@ -25,6 +67,8 @@ class TipoTramite {
     required this.icono,
     required this.documentos,
     required this.notaExtra,
+    required this.preguntas,
+    required this.modulos,
   });
 
   List<Requisito> get requisitos => documentos.map((id) => catalogo[id]!).toList();
@@ -68,6 +112,12 @@ const List<TipoTramite> tramites = [
     documentos: ['identificacion', 'curp', 'acta', 'domicilio'],
     notaExtra:
         'Lleve también por escrito un número de teléfono de usted y otro de un familiar o persona de confianza.',
+    preguntas: [
+      '¿Cuánto dinero me dan y cada cuándo?',
+      '¿Cuándo me toca registrarme?',
+      '¿Puede ir un familiar por mí?',
+    ],
+    modulos: [moduloIdey, delegacionBienestar],
   ),
   TipoTramite(
     id: 'inapam',
@@ -78,6 +128,12 @@ const List<TipoTramite> tramites = [
     documentos: ['identificacion', 'curp', 'acta', 'domicilio', 'fotografia'],
     notaExtra:
         'El trámite es gratuito y en persona. Lleve originales y copias, y pregunte en el módulo el tamaño de la fotografía.',
+    preguntas: [
+      '¿Qué descuentos me da la credencial?',
+      '¿Cuánto cuesta la credencial?',
+      '¿Cómo debe ser mi fotografía?',
+    ],
+    modulos: [moduloInapam],
   ),
   TipoTramite(
     id: 'mujeres',
@@ -88,6 +144,12 @@ const List<TipoTramite> tramites = [
     documentos: ['identificacion', 'curp', 'acta', 'domicilio'],
     notaExtra:
         'Lleve también un número de teléfono de contacto. El registro es en persona, solo en las fechas que anuncie la Secretaría de Bienestar.',
+    preguntas: [
+      '¿Cuánto dinero me dan y cada cuándo?',
+      '¿Cuándo me toca registrarme?',
+      '¿Qué pasa cuando cumpla 65 años?',
+    ],
+    modulos: [moduloIdey, delegacionBienestar],
   ),
 ];
 

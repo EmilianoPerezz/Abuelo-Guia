@@ -4,10 +4,12 @@ import '../services/tramite.dart';
 import '../services/voz_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/big_button.dart';
+import '../widgets/boton_pregunta.dart';
 import '../widgets/info_card.dart';
 import '../widgets/result_card.dart';
 import '../widgets/secondary_button.dart';
 import 'foto_screen.dart';
+import 'mapa_screen.dart';
 import 'preguntar_screen.dart';
 
 class TramiteScreen extends StatefulWidget {
@@ -103,6 +105,26 @@ class _TramiteScreenState extends State<TramiteScreen> {
                 onPressed: () => _ir(const FotoScreen()),
               ),
               const SizedBox(height: 16),
+              BigButton(
+                texto: '¿Dónde lo hago?',
+                icono: Icons.map,
+                onPressed: () => _ir(const MapaScreen()),
+              ),
+              const SizedBox(height: 24),
+              Text('Preguntas frecuentes',
+                  style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 8),
+              Text('Toque una y le respondo.',
+                  style: Theme.of(context).textTheme.bodyLarge),
+              const SizedBox(height: 16),
+              for (final p in actual.preguntas) ...[
+                BotonPregunta(
+                  texto: p,
+                  onPressed: () => _ir(PreguntarScreen(preguntaInicial: p)),
+                ),
+                const SizedBox(height: 12),
+              ],
+              const SizedBox(height: 4),
               SecondaryButton(
                 texto: 'Hablar con el asistente',
                 icono: Icons.mic,

@@ -35,6 +35,15 @@ void main() {
     expect(find.text('Tomar foto de mi documento'), findsOneWidget);
   });
 
+  testWidgets('Cada trámite muestra sus preguntas y el botón del mapa', (tester) async {
+    await tester.pumpWidget(const AbueloGuiaApp());
+    await tester.tap(find.text('Credencial INAPAM'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('¿Dónde lo hago?'), findsOneWidget);
+    expect(find.text('¿Qué descuentos me da la credencial?'), findsOneWidget);
+  });
+
   test('Un documento que sirve se marca en la lista', () {
     final t = Tramite();
     t.guardarRevision(revision('curp', true));

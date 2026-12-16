@@ -4,13 +4,16 @@ import '../services/gemini_service.dart';
 import '../services/tramite.dart';
 import '../services/voz_service.dart';
 import '../theme/app_colors.dart';
+import '../widgets/boton_pregunta.dart';
 import '../widgets/cargando.dart';
 import '../widgets/info_card.dart';
 import '../widgets/secondary_button.dart';
 import '../widgets/voice_button.dart';
 
 class PreguntarScreen extends StatefulWidget {
-  const PreguntarScreen({super.key});
+  final String? preguntaInicial;
+
+  const PreguntarScreen({super.key, this.preguntaInicial});
 
   @override
   State<PreguntarScreen> createState() => _PreguntarScreenState();
@@ -23,11 +26,14 @@ class _PreguntarScreenState extends State<PreguntarScreen> {
   String _loQueEscucho = '';
   String? _error;
 
-  static const List<String> _sugerencias = [
-    '¿Qué documentos necesito?',
-    '¿Dónde hago el trámite?',
-    '¿Qué es un comprobante de domicilio?',
-  ];
+  @override
+  void initState() {
+    super.initState();
+    final pregunta = widget.preguntaInicial;
+    if (pregunta != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _enviar(pregunta));
+    }
+  }
 
   @override
   void dispose() {
@@ -165,8 +171,8 @@ class _PreguntarScreenState extends State<PreguntarScreen> {
                     Text('Toque el micrófono y hable, o elija una pregunta:',
                         style: Theme.of(context).textTheme.bodyLarge),
                     const SizedBox(height: 16),
-                    for (final s in _sugerencias) ...[
-                      SecondaryButton(texto: s, onPressed: () => _enviar(s)),
+                    for (final s in tramite.actual.preguntas) ...[
+                      BotonPregunta(texto: s, onPressed: () => _enviar(s)),
                       const SizedBox(height: 12),
                     ],
                   ],
