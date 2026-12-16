@@ -24,7 +24,14 @@ jobs:
       - name: Crear .env
         run: echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > .env
       - run: flutter pub get
-      - run: flutter build apk --release --dart-define-from-file=.env
+      - name: Compilar APK
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --release --dart-define-from-file=.env && exit 0
+            rm -rf /usr/local/lib/android/sdk/ndk
+            sleep 10
+          done
+          exit 1
       - name: Renombrar APK
         run: cp build/app/outputs/flutter-apk/app-release.apk AbueloGuia.apk
       - name: Publicar versión
