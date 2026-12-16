@@ -1,0 +1,36 @@
+name: Publicar APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Crear .env
+        run: echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > .env
+      - run: flutter pub get
+      - run: flutter build apk --release --dart-define-from-file=.env
+      - name: Renombrar APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk AbueloGuia.apk
+      - name: Publicar versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.3"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Abuelo Guía 1.3" --notes "Mapa de módulos por trámite, preguntas frecuentes en la pantalla del trámite y voz en español."
+          gh release upload "$TAG" AbueloGuia.apk --clobber
